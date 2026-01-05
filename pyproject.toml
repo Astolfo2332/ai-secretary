@@ -1,0 +1,17 @@
+[project]
+name = "ai-secretary"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dotenv>=0.9.9",
+    "fastapi>=0.128.0",
+    "gradio>=6.2.0",
+    "langchain>=1.2.0",
+    "langchain-community>=0.4.1",
+    "langchain-google-genai>=4.1.2",
+    "pandas>=2.3.3",
+    "python-docx>=1.2.0",
+    "shift-cli>=1.0.6",
+]

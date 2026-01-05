@@ -1,0 +1,24 @@
+services:
+  pipeline:
+    image: ai-secretary
+    volumes:
+      - ./app:/app/app
+      - ./.env:/app/.env
+      - ./evaluator:/evaluator
+      - ./data:/data
+
+    ports:
+        - "8080:8080"
+    build:
+        context: .
+        dockerfile: Dockerfile
+
+  file_server:
+    image: python:3.10-slim
+    container_name: file-server-ai-secretary
+    volumes:
+      - ./data:/data
+    working_dir: /data
+    entrypoint: ["python3", "-m", "http.server", "8000"]
+    ports:
+      - "8000:8000"
