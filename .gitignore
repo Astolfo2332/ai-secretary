@@ -15,6 +15,6 @@ uv.lock
 
 evaluator
 
-app/data/*
-data/
+app/data/doc_templates/**
+data/**
 .idea

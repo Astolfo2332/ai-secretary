@@ -1,7 +1,7 @@
 import os
 import uuid
 import requests
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from app.domain.api_models import MsRequestChat
 from app.infrastructure.pipeline import process_message_pipeline, make_download_url
 from fastapi.responses import StreamingResponse
@@ -43,6 +43,9 @@ def download_from_url(pdf: str):
     :param url: URL del archivo a descargar
     :return: Contenido del archivo descargado
     """
+    if not pdf.endswith(".pdf") and not pdf.endswith(".docx"):
+        raise HTTPException(status_code=400, detail="Invalid file type. Only PDF, docx files are allowed.")
+
     pdf = os.getenv("INTER_DOWNLOAD_SERVER") + pdf
     response = requests.get(pdf, stream=True)
     response.raise_for_status()
@@ -50,5 +53,5 @@ def download_from_url(pdf: str):
     return StreamingResponse(
         response.iter_content(chunk_size=8192),
         media_type="application/pdf",
-        headers={"Content-Disposition": f"attachment; filename={uuid.uuid4()}.pdf"}
+        headers={"Content-Disposition": f"attachment; filename={uuid.uuid4()}.{pdf.split('.')[-1]}"}
     )
